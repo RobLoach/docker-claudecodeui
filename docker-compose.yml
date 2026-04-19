@@ -17,5 +17,5 @@ services:
       - IS_SANDBOX=1
     restart: unless-stopped
     labels:
-      - tsdproxy.enable: "true"
-      - tsdproxy.tlsvalidate: "false"
+      tsdproxy.enable: "true"
+      tsdproxy.tlsvalidate: "false"
