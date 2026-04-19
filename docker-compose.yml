@@ -4,14 +4,18 @@ services:
     ports:
       - "3001:3001"
     volumes:
-      - ~/.claude:/root/.claude
-      - ~/.ssh:/root/.ssh:ro
-      - ~/.gitconfig:/root/.gitconfig:ro
-      - ~/.config/gh:/root/.config/gh:ro
-      - ~/.npm:/root/.npm
-      - ~/.claude-code-ui:/root/.claude-code-ui
-      - ~/cloudcodeui:/app
+      - ${HOME}/.claude:/root/.claude
+      - ${HOME}/.ssh:/root/.ssh:ro
+      - ${HOME}/.gitconfig:/root/.gitconfig:ro
+      - ${HOME}/.config/gh:/root/.config/gh:ro
+      - ${HOME}/.npm:/root/.npm
+      - ${HOME}/.claude-code-ui:/root/.claude-code-ui
+      - ${HOME}/cloudcodeui:/app
     environment:
       - HOST=0.0.0.0
       - SERVER_PORT=3001
+      - IS_SANDBOX=1
     restart: unless-stopped
+    labels:
+      - tsdproxy.enable: "true"
+      - tsdproxy.tlsvalidate: "false"
