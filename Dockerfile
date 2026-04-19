@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     jq \
     ripgrep \
     sqlite3 \
+    node-pty \
     zip \
     tree \
     vim-tiny \
