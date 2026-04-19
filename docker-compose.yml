@@ -1,0 +1,17 @@
+services:
+  claudecodeui:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - ~/.claude:/root/.claude
+      - ~/.ssh:/root/.ssh:ro
+      - ~/.gitconfig:/root/.gitconfig:ro
+      - ~/.config/gh:/root/.config/gh:ro
+      - ~/.npm:/root/.npm
+      - ~/.claude-code-ui:/root/.claude-code-ui
+      - ~/cloudcodeui:/app
+    environment:
+      - HOST=0.0.0.0
+      - SERVER_PORT=3001
+    restart: unless-stopped
